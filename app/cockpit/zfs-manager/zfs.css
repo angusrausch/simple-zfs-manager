@@ -1,0 +1,189 @@
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    color: var(--color, #222);
+    background: var(--background-color, #fff);
+}
+
+.zfs-manager {
+    box-sizing: border-box;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.zfs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.zfs-toolbar,
+.zfs-card-actions,
+.zfs-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.zfs-toolbar {
+    margin-bottom: 16px;
+}
+
+.zfs-header h1,
+.zfs-section h2 {
+    margin: 0;
+}
+
+.zfs-header h1 {
+    font-size: 1.6rem;
+}
+
+.zfs-muted,
+.zfs-card-meta {
+    color: var(--secondary-color, #666);
+}
+
+.zfs-muted {
+    margin: 6px 0 0;
+}
+
+.zfs-status {
+    min-height: 1.4em;
+    margin: 0 0 16px;
+}
+
+.zfs-status-error {
+    color: var(--pf-v5-global--danger-color--100, #c9190b);
+}
+
+.zfs-section {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 6px;
+}
+
+.zfs-section h2 {
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.zfs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.zfs-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.zfs-card-title {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.zfs-card-meta {
+    font-size: 0.9rem;
+}
+
+.zfs-card-actions {
+    margin-top: 12px;
+}
+
+.zfs-card-actions button,
+.zfs-toolbar button {
+    min-height: 34px;
+}
+
+.zfs-danger {
+    color: var(--pf-v5-global--danger-color--100, #c9190b);
+}
+
+.zfs-topology {
+    margin-top: 10px;
+    font-family: var(--pf-v5-global--FontFamily--monospace, monospace);
+    font-size: 0.82rem;
+}
+
+.zfs-dialog-actions {
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 20px;
+    color: var(--color, #222);
+    background: var(--background-color, #fff);
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 6px;
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+dialog h2 {
+    margin: 0 0 16px;
+}
+
+.zfs-field {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.zfs-field input:not([type="checkbox"]),
+.zfs-field select,
+.zfs-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 8px;
+}
+
+.zfs-field select[multiple] {
+    min-height: 120px;
+}
+
+.zfs-field-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.zfs-field-checkbox input {
+    margin-top: 4px;
+}
+
+.zfs-field-hint {
+    color: var(--secondary-color, #666);
+    font-size: 0.85rem;
+}
+
+.zfs-form-error {
+    color: var(--pf-v5-global--danger-color--100, #c9190b);
+}
+
+@media (max-width: 600px) {
+    .zfs-manager {
+        padding: 16px;
+    }
+
+    .zfs-header {
+        align-items: flex-start;
+    }
+}

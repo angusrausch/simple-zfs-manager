@@ -11,14 +11,24 @@ I wanted to move my NAS setup to a Raspberry Pi, but TrueNAS does not support th
 The project is built around being unopinionated and lightweight, serving as a clean management layer rather than a restrictive ecosystem.
 
 *   **No Database:** System state is determined directly from the underlying OS configuration. This avoids sync issues and prevents data corruption caused by a broken software state.
-*   **System-Native Auth:** Uses Linux PAM authentication. Your system users are your web interface users.
+*   **System-Native Auth:** The standalone web app uses Linux PAM authentication. When hosted in Cockpit, Cockpit handles PAM authentication and privileged authorization.
 *   **Direct File Modification:** Configuration changes (such as Samba or NFS exports) are written directly to system files safely and predictably.
 *   **Target Audience:** Users running low-compute or ARM-based hardware (like the Raspberry Pi), or home lab hobbyists who want a simple web UI over ZFS without handing total control of their Linux installation over to OpenMediaVault or TrueNAS.
 
 ### Tech Stack
-*   **Backend:** Python 3 with Flask
+*   **Backend:** Python 3 with FastAPI
 *   **Frontend:** Plain JavaScript, HTML, and CSS
-*   **Authentication:** PAM (Pluggable Authentication Modules)
+*   **Authentication:** Cockpit session and polkit for Cockpit operations; PAM-backed sessions for standalone web use
+
+---
+
+## Cockpit Integration
+
+The Cockpit package manifest is in `app/cockpit/zfs-manager/manifest.json`. It requires Cockpit 330 or newer, matching the configuration on `devnas` (Cockpit 360). Cockpit authenticates users; the package does not request or store their passwords. Privileged operations are expected to be called through Cockpit's `cockpit.spawn` bridge with `superuser: "require"`.
+
+The Cockpit-specific page in `app/cockpit/zfs-manager/` uses `cockpit.spawn` and Cockpit's authenticated session; the standalone templates and login page are unchanged. Run `sudo ./deploy/cockpit-install.sh` to install the UI, manifest, and launcher and refresh `cockpit.socket`. The installer creates or reuses a project virtual environment, installs `requirements.txt`, and points `SZM_APP_ROOT` at this checkout. The bridge requires the system ZFS utilities (`zfs` and `zpool`) to be installed. It exposes the operations implemented in `app/core/zfs/zfs.py` and `app/core/zfs/zpool.py`, including pool and dataset lifecycle, snapshots, encryption-key operations, and replication. Scheduled snapshots are managed per dataset with persistent systemd timers; choose hourly, daily, weekly, or monthly cadence, set a retention count, and optionally include child datasets. A retention count of zero keeps all generated snapshots. Removing a schedule does not delete snapshots it already created. Secret key values are sent over standard input, not process arguments. Unknown actions are rejected.
+
+The Cockpit page is a separate frontend from the standalone templates in `app/templates/`.
 
 ---
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title translate="yes">ZFS Manager</title>
+    <link rel="stylesheet" href="../static/branding.css">
+    <link rel="stylesheet" href="zfs.css">
+    <script src="../base1/cockpit.js"></script>
+    <script src="../manifests.js"></script>
+    <script src="zfs.js" defer></script>
+</head>
+<body>
+    <main class="zfs-manager">
+        <header class="zfs-header">
+            <div>
+                <h1 translate="yes">ZFS Manager</h1>
+                <p id="zfs-identity" class="zfs-muted"></p>
+            </div>
+            <button id="zfs-refresh" type="button" translate="yes">Refresh</button>
+        </header>
+
+        <nav class="zfs-toolbar" aria-label="ZFS operations">
+            <button id="create-pool" type="button" translate="yes">Create pool</button>
+            <button id="import-pool" type="button" translate="yes">Import pool</button>
+            <button id="create-dataset" type="button" translate="yes">Create dataset</button>
+            <button id="schedule-snapshot" type="button" translate="yes">Schedule snapshots</button>
+        </nav>
+
+        <p id="zfs-status" class="zfs-status" role="status" aria-live="polite"></p>
+
+        <section class="zfs-section" aria-labelledby="pools-heading">
+            <h2 id="pools-heading" translate="yes">Pools</h2>
+            <div id="zfs-pools" class="zfs-list"></div>
+        </section>
+
+        <section class="zfs-section" aria-labelledby="datasets-heading">
+            <h2 id="datasets-heading" translate="yes">Datasets</h2>
+            <div id="zfs-datasets" class="zfs-list"></div>
+        </section>
+
+        <section class="zfs-section" aria-labelledby="snapshots-heading">
+            <h2 id="snapshots-heading" translate="yes">Snapshots</h2>
+            <div id="zfs-snapshots" class="zfs-list"></div>
+        </section>
+
+        <section class="zfs-section" aria-labelledby="snapshot-schedules-heading">
+            <h2 id="snapshot-schedules-heading" translate="yes">Scheduled snapshots</h2>
+            <div id="zfs-snapshot-schedules" class="zfs-list"></div>
+        </section>
+
+        <section class="zfs-section" aria-labelledby="disks-heading">
+            <h2 id="disks-heading" translate="yes">Unused disks</h2>
+            <div id="zfs-disks" class="zfs-list"></div>
+        </section>
+    </main>
+
+    <dialog id="zfs-dialog">
+        <form id="zfs-form">
+            <h2 id="zfs-dialog-title"></h2>
+            <div id="zfs-form-fields"></div>
+            <p id="zfs-form-error" class="zfs-status zfs-status-error" role="alert"></p>
+            <footer class="zfs-dialog-actions">
+                <button id="zfs-cancel" type="button" translate="yes">Cancel</button>
+                <button id="zfs-submit" type="submit" translate="yes">Apply</button>
+            </footer>
+        </form>
+    </dialog>
+</body>
+</html>

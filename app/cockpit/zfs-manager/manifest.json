@@ -1,0 +1,42 @@
+{
+  "name": "zfs-manager",
+  "title": "Simple ZFS Manager",
+  "requires": {
+    "cockpit": "330"
+  },
+  "menu": {
+    "index": {
+      "label": "ZFS Manager",
+      "order": 40,
+      "keywords": [
+        {
+          "matches": [
+            "zfs",
+            "zpool",
+            "pool",
+            "dataset",
+            "snapshot",
+            "replication",
+            "smb",
+            "samba",
+            "share",
+            "nfs",
+            "exports",
+            "disk",
+            "storage",
+            "encryption",
+            "scrub",
+            "import",
+            "export",
+            "timemachine"
+          ]
+        }
+      ]
+    }
+  },
+  "config": {
+    "cli_path": "/usr/bin/zfs-cli",
+    "python": "/usr/bin/python3"
+  },
+  "content-security-policy": "connect-src 'self' https://* wss://*;"
+}

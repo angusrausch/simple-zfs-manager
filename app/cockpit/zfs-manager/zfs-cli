@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+
+def _application_root() -> str:
+    override = os.environ.get("SZM_APP_ROOT")
+    if override:
+        return os.path.abspath(override)
+
+    current = os.path.dirname(os.path.realpath(__file__))
+    for _ in range(8):
+        if os.path.isdir(os.path.join(current, "app")):
+            return current
+        parent = os.path.dirname(current)
+        if parent == current:
+            break
+        current = parent
+
+    raise SystemExit("zfs-cli: unable to locate application root (set SZM_APP_ROOT)")
+
+
+def main() -> int:
+    root = _application_root()
+    if root not in sys.path:
+        sys.path.insert(0, root)
+
+    from app.core.cockpit_backend import main as backend_main
+
+    return backend_main()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
