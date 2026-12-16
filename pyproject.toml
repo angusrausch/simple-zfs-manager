@@ -2,5 +2,8 @@
 name = "simple-zfs-manager"
 version = "0.0.0"
 
+[tool.setuptools]
+packages = ["app"]
+
 [pytest]
 pythonpath = ["."]
