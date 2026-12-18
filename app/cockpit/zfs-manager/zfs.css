@@ -178,6 +178,94 @@ dialog h2 {
     color: var(--pf-v5-global--danger-color--100, #c9190b);
 }
 
+.zfs-policy-groups {
+    display: grid;
+    gap: 20px;
+}
+
+.sanoid-policy-group h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+.sanoid-policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.sanoid-policy-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.sanoid-policy-card .zfs-card-actions {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.sanoid-dialog {
+    width: min(940px, calc(100vw - 32px));
+    overflow-y: auto;
+}
+
+.sanoid-editor-name,
+.sanoid-field {
+    display: grid;
+    gap: 6px;
+}
+
+.sanoid-editor-name {
+    margin-bottom: 16px;
+}
+
+.sanoid-field-group {
+    margin: 12px 0;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 4px;
+}
+
+.sanoid-field-group summary {
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sanoid-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    padding: 0 10px 12px;
+}
+
+.sanoid-field label,
+.sanoid-editor-name label {
+    font-weight: 500;
+}
+
+.sanoid-field input,
+.sanoid-field select,
+.sanoid-editor-name input,
+.sanoid-editor-name select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 8px;
+}
+
+.sanoid-field small,
+.sanoid-editor-name small {
+    color: var(--secondary-color, #666);
+    font-size: 0.85rem;
+}
+
+.sanoid-policy-empty {
+    padding: 12px;
+    border: 1px dashed var(--border-color, #aaa);
+    border-radius: 4px;
+    color: var(--secondary-color, #666);
+}
+
 @media (max-width: 600px) {
     .zfs-manager {
         padding: 16px;
@@ -185,5 +273,9 @@ dialog h2 {
 
     .zfs-header {
         align-items: flex-start;
+    }
+
+    .sanoid-dialog {
+        padding: 14px;
     }
 }

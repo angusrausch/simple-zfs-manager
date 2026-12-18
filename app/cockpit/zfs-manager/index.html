@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="zfs.css">
     <script src="../base1/cockpit.js"></script>
     <script src="../manifests.js"></script>
-    <script src="zfs.js" defer></script>
+    <script type="module" src="app.js"></script>
 </head>
 <body>
     <main class="zfs-manager">
@@ -24,7 +24,7 @@
             <button id="create-pool" type="button" translate="yes">Create pool</button>
             <button id="import-pool" type="button" translate="yes">Import pool</button>
             <button id="create-dataset" type="button" translate="yes">Create dataset</button>
-            <button id="schedule-snapshot" type="button" translate="yes">Schedule snapshots</button>
+            <button id="open-sanoid-policy" type="button" translate="yes">Snapshot policy</button>
         </nav>
 
         <p id="zfs-status" class="zfs-status" role="status" aria-live="polite"></p>
@@ -44,9 +44,21 @@
             <div id="zfs-snapshots" class="zfs-list"></div>
         </section>
 
-        <section class="zfs-section" aria-labelledby="snapshot-schedules-heading">
-            <h2 id="snapshot-schedules-heading" translate="yes">Scheduled snapshots</h2>
-            <div id="zfs-snapshot-schedules" class="zfs-list"></div>
+        <section id="sanoid-policy" class="zfs-section" aria-labelledby="sanoid-heading">
+            <h2 id="sanoid-heading" translate="yes">Sanoid snapshot policy</h2>
+            <p class="zfs-muted">
+                Configure dataset policies and reusable templates with interactive controls for Sanoid's
+                retention, scheduling, recursion, hooks, and monitoring options.
+                <a href="https://github.com/jimsalterjrs/sanoid/wiki/Sanoid" target="_blank" rel="noopener noreferrer">Sanoid configuration reference</a>
+            </p>
+            <p id="sanoid-status" class="zfs-status" role="status" aria-live="polite"></p>
+            <div class="zfs-toolbar">
+                <button id="sanoid-add-dataset" type="button" translate="yes">Add dataset policy</button>
+                <button id="sanoid-add-template" type="button" translate="yes">Add template</button>
+                <button id="sanoid-discard" type="button" translate="yes" disabled>Discard changes</button>
+                <button id="sanoid-save" type="button" translate="yes" disabled>Validate and save</button>
+            </div>
+            <div id="sanoid-policies" class="zfs-policy-groups"></div>
         </section>
 
         <section class="zfs-section" aria-labelledby="disks-heading">
@@ -63,6 +75,18 @@
             <footer class="zfs-dialog-actions">
                 <button id="zfs-cancel" type="button" translate="yes">Cancel</button>
                 <button id="zfs-submit" type="submit" translate="yes">Apply</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="sanoid-dialog" class="sanoid-dialog">
+        <form id="sanoid-form">
+            <h2 id="sanoid-dialog-title"></h2>
+            <div id="sanoid-form-fields"></div>
+            <p id="sanoid-form-error" class="zfs-status zfs-status-error" role="alert"></p>
+            <footer class="zfs-dialog-actions">
+                <button id="sanoid-cancel" type="button" translate="yes">Cancel</button>
+                <button id="sanoid-submit" type="submit" translate="yes">Apply</button>
             </footer>
         </form>
     </dialog>

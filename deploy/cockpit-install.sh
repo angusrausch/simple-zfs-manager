@@ -47,12 +47,44 @@ for binary in zfs zpool; do
     fi
 done
 
+if ! command -v sanoid >/dev/null 2>&1; then
+    if ! command -v apt-get >/dev/null 2>&1; then
+        echo "Sanoid is required for snapshot policies; install it with your distribution's package manager." >&2
+        exit 1
+    fi
+    apt-get update
+    apt-get install -y sanoid
+fi
+
+if [[ ! -f /usr/share/sanoid/sanoid.defaults.conf ]]; then
+    echo "Sanoid is installed, but /usr/share/sanoid/sanoid.defaults.conf is missing." >&2
+    exit 1
+fi
+if ! command -v systemctl >/dev/null 2>&1; then
+    echo "systemctl is required to enable Sanoid's timer." >&2
+    exit 1
+fi
+install -d -m 0755 /etc/sanoid
+if [[ ! -e /etc/sanoid/sanoid.conf ]]; then
+    install -m 0644 /dev/null /etc/sanoid/sanoid.conf
+fi
+
+systemctl stop sanoid.timer
+if ! MIGRATION_OUTPUT="$(cd "${ROOT_DIR}" && SZM_APP_ROOT="${ROOT_DIR}" "${PYTHON_BIN}" -m app.core.zfs.sanoid_migration)"; then
+    systemctl start sanoid.timer
+    exit 1
+fi
+printf '%s\n' "${MIGRATION_OUTPUT}"
+
+systemctl enable --now sanoid.timer
+
 mkdir -p "${APP_DIR}"
 install -m 0644 "${ROOT_DIR}/app/cockpit/${APP_NAME}/manifest.json" "${APP_DIR}/manifest.json"
 install -m 0644 "${ROOT_DIR}/app/cockpit/${APP_NAME}/index.html" "${APP_DIR}/index.html"
-install -m 0644 "${ROOT_DIR}/app/cockpit/${APP_NAME}/zfs.js" "${APP_DIR}/zfs.js"
+install -m 0644 "${ROOT_DIR}/app/cockpit/${APP_NAME}/"*.js "${APP_DIR}/"
 install -m 0644 "${ROOT_DIR}/app/cockpit/${APP_NAME}/zfs.css" "${APP_DIR}/zfs.css"
 install -m 0755 "${ROOT_DIR}/app/cockpit/${APP_NAME}/zfs-cli" "${APP_DIR}/zfs-cli"
+rm -f "${APP_DIR}/zfs.js"
 
 printf '#!/usr/bin/env bash\nexport SZM_APP_ROOT=%q\nexec %q %q "$@"\n' \
     "${ROOT_DIR}" "${PYTHON_BIN}" "${APP_DIR}/zfs-cli" > "${CLI_DEST}"
@@ -62,5 +94,4 @@ if command -v systemctl >/dev/null 2>&1; then
     systemctl restart cockpit.socket
 fi
 
-echo "Installed Cockpit bridge files to ${APP_DIR} and ${CLI_DEST}."
-echo "Installed the Cockpit UI and bridge package to ${APP_DIR}."
+echo "Installed Cockpit UI modules and bridge files to ${APP_DIR} and ${CLI_DEST}."

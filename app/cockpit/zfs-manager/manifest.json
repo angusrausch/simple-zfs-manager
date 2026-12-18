@@ -35,8 +35,7 @@
     }
   },
   "config": {
-    "cli_path": "/usr/bin/zfs-cli",
-    "python": "/usr/bin/python3"
+    "cli_path": "/usr/bin/zfs-cli"
   },
   "content-security-policy": "connect-src 'self' https://* wss://*;"
 }
