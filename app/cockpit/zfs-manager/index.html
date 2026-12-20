@@ -20,51 +20,58 @@
             <button id="zfs-refresh" type="button" translate="yes">Refresh</button>
         </header>
 
-        <nav class="zfs-toolbar" aria-label="ZFS operations">
-            <button id="create-pool" type="button" translate="yes">Create pool</button>
-            <button id="import-pool" type="button" translate="yes">Import pool</button>
-            <button id="create-dataset" type="button" translate="yes">Create dataset</button>
-            <button id="open-sanoid-policy" type="button" translate="yes">Snapshot policy</button>
-        </nav>
+        <div id="admin" hidden>
+            <nav class="zfs-toolbar" aria-label="ZFS operations">
+                <button id="create-pool" type="button" translate="yes">Create pool</button>
+                <button id="import-pool" type="button" translate="yes">Import pool</button>
+                <button id="create-dataset" type="button" translate="yes">Create dataset</button>
+                <button id="open-sanoid-policy" type="button" translate="yes">Snapshot policy</button>
+            </nav>
 
-        <p id="zfs-status" class="zfs-status" role="status" aria-live="polite"></p>
+            <p id="zfs-status" class="zfs-status" role="status" aria-live="polite"></p>
 
-        <section class="zfs-section" aria-labelledby="pools-heading">
-            <h2 id="pools-heading" translate="yes">Pools</h2>
-            <div id="zfs-pools" class="zfs-list"></div>
-        </section>
+            <section class="zfs-section" aria-labelledby="pools-heading">
+                <h2 id="pools-heading" translate="yes">Pools</h2>
+                <div id="zfs-pools" class="zfs-list"></div>
+            </section>
 
-        <section class="zfs-section" aria-labelledby="datasets-heading">
-            <h2 id="datasets-heading" translate="yes">Datasets</h2>
-            <div id="zfs-datasets" class="zfs-list"></div>
-        </section>
+            <section class="zfs-section" aria-labelledby="datasets-heading">
+                <h2 id="datasets-heading" translate="yes">Datasets</h2>
+                <div id="zfs-datasets" class="zfs-list"></div>
+            </section>
 
-        <section class="zfs-section" aria-labelledby="snapshots-heading">
-            <h2 id="snapshots-heading" translate="yes">Snapshots</h2>
-            <div id="zfs-snapshots" class="zfs-list"></div>
-        </section>
+            <section class="zfs-section" aria-labelledby="snapshots-heading">
+                <h2 id="snapshots-heading" translate="yes">Snapshots</h2>
+                <div id="zfs-snapshots" class="zfs-list"></div>
+            </section>
 
-        <section id="sanoid-policy" class="zfs-section" aria-labelledby="sanoid-heading">
-            <h2 id="sanoid-heading" translate="yes">Sanoid snapshot policy</h2>
-            <p class="zfs-muted">
-                Configure dataset policies and reusable templates with interactive controls for Sanoid's
-                retention, scheduling, recursion, hooks, and monitoring options.
-                <a href="https://github.com/jimsalterjrs/sanoid/wiki/Sanoid" target="_blank" rel="noopener noreferrer">Sanoid configuration reference</a>
-            </p>
-            <p id="sanoid-status" class="zfs-status" role="status" aria-live="polite"></p>
-            <div class="zfs-toolbar">
-                <button id="sanoid-add-dataset" type="button" translate="yes">Add dataset policy</button>
-                <button id="sanoid-add-template" type="button" translate="yes">Add template</button>
-                <button id="sanoid-discard" type="button" translate="yes" disabled>Discard changes</button>
-                <button id="sanoid-save" type="button" translate="yes" disabled>Validate and save</button>
-            </div>
-            <div id="sanoid-policies" class="zfs-policy-groups"></div>
-        </section>
+            <section id="sanoid-policy" class="zfs-section" aria-labelledby="sanoid-heading">
+                <h2 id="sanoid-heading" translate="yes">Sanoid snapshot policy</h2>
+                <p class="zfs-muted">
+                    Configure dataset policies and reusable templates with interactive controls for Sanoid's
+                    retention, scheduling, recursion, hooks, and monitoring options.
+                    <a href="https://github.com/jimsalterjrs/sanoid/wiki/Sanoid" target="_blank" rel="noopener noreferrer">Sanoid configuration reference</a>
+                </p>
+                <p id="sanoid-status" class="zfs-status" role="status" aria-live="polite"></p>
+                <div class="zfs-toolbar">
+                    <button id="sanoid-add-dataset" type="button" translate="yes">Add dataset policy</button>
+                    <button id="sanoid-add-template" type="button" translate="yes">Add template</button>
+                    <button id="sanoid-discard" type="button" translate="yes" disabled>Discard changes</button>
+                    <button id="sanoid-save" type="button" translate="yes" disabled>Validate and save</button>
+                </div>
+                <div id="sanoid-policies" class="zfs-policy-groups"></div>
+            </section>
 
-        <section class="zfs-section" aria-labelledby="disks-heading">
-            <h2 id="disks-heading" translate="yes">Unused disks</h2>
-            <div id="zfs-disks" class="zfs-list"></div>
-        </section>
+            <section class="zfs-section" aria-labelledby="disks-heading">
+                <h2 id="disks-heading" translate="yes">Unused disks</h2>
+                <div id="zfs-disks" class="zfs-list"></div>
+            </section>
+        </div>
+        <div id="not-admin">
+            <h2>
+                Administrative control required
+            </h2>
+        </div>
     </main>
 
     <dialog id="zfs-dialog">

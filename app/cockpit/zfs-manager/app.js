@@ -46,4 +46,13 @@ cockpit.user().then((user) => {
     console.warn("Could not retrieve Cockpit user identity:", error);
 });
 
-refreshAll();
+const permission = cockpit.permission({ admin: true });
+
+function updateAdminUi() {
+    const isAdmin = permission.allowed;
+    document.getElementById("admin").hidden = !isAdmin;
+    document.getElementById("not-admin").hidden = isAdmin;
+}
+
+permission.addEventListener("changed", updateAdminUi);
+updateAdminUi();
